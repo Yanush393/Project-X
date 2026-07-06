@@ -1,0 +1,86 @@
+@page
+@model AutoMors.Pages.Profile.OrderHistoryModel
+@{
+    ViewData["Title"] = "История заказов";
+    Layout = "/Pages/Shared/_ProfileLayout.cshtml";
+}
+
+<h2 style="margin-bottom:24px">История заказов</h2>
+
+<form method="get" class="filter-bar" style="margin-bottom:24px">
+    <div class="form-group">
+        <label>Фильтр по статусу</label>
+        <select name="status" class="form-control">
+            <option value="">Все статусы</option>
+            @foreach (var s in Model.Statuses)
+            {
+                <option value="@s" selected="@(Model.FilterStatus == s)">@s</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary btn-sm" style="margin-top:4px">Применить</button>
+    </div>
+</form>
+
+@if (!Model.Orders.Any())
+{
+    <div class="empty-state">
+        <div class="empty-state-icon">&#128196;</div>
+        <h3>История пуста</h3>
+        <p>Завершённые и отменённые заказы появятся здесь</p>
+    </div>
+}
+else
+{
+    @foreach (var order in Model.Orders)
+    {
+        <div style="background:var(--card);border-radius:var(--radius-lg);padding:24px;border:1px solid rgba(255,255,255,.06);margin-bottom:16px;opacity:.85">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+                <div>
+                    <h3 style="margin-bottom:4px">Заказ #@order.Id — @order.Car?.Brand @order.Car?.Model</h3>
+                    <span style="color:var(--text-dim);font-size:.85rem">
+                        @order.OrderDate.ToString("dd.MM.yyyy") &middot; @order.TotalPrice.ToString("N0") BYN
+                        @if (order.Manager != null)
+                        {
+                            <span>&middot; Менеджер: @order.Manager.FullName</span>
+                        }
+                    </span>
+                </div>
+                <span class="badge @(order.Status == "Завершена" ? "badge-success" : "badge-danger")">@order.Status</span>
+            </div>
+
+            <div class="car-specs-grid" style="margin:0">
+                <div class="car-spec-item">
+                    <div class="car-spec-label">Статус</div>
+                    <div class="car-spec-value">@order.Status</div>
+                </div>
+                <div class="car-spec-item">
+                    <div class="car-spec-label">Сумма</div>
+                    <div class="car-spec-value">@order.TotalPrice.ToString("N0") BYN</div>
+                </div>
+                @if (!string.IsNullOrEmpty(order.PaymentMethod))
+                {
+                    <div class="car-spec-item">
+                        <div class="car-spec-label">Оплата</div>
+                        <div class="car-spec-value">@order.PaymentMethod</div>
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(order.DeliveryMethod))
+                {
+                    <div class="car-spec-item">
+                        <div class="car-spec-label">Доставка</div>
+                        <div class="car-spec-value">@order.DeliveryMethod</div>
+                    </div>
+                }
+                @if (order.PaymentDate.HasValue)
+                {
+                    <div class="car-spec-item">
+                        <div class="car-spec-label">Дата оплаты</div>
+                        <div class="car-spec-value">@order.PaymentDate.Value.ToString("dd.MM.yyyy")</div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}

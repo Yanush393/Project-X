@@ -1,0 +1,45 @@
+@page
+@model AutoMors.Pages.Profile.IndexModel
+@{
+    ViewData["Title"] = "Личный кабинет";
+    Layout = "/Pages/Shared/_ProfileLayout.cshtml";
+}
+
+<h2 style="margin-bottom:24px">Мой профиль</h2>
+
+<div class="dash-cards">
+    <div class="dash-card">
+        <div class="dash-card-label">Мои заказы</div>
+        <div class="dash-card-value accent">@Model.OrderCount</div>
+    </div>
+    <div class="dash-card">
+        <div class="dash-card-label">Тест-драйвы</div>
+        <div class="dash-card-value gold">@Model.TestDriveCount</div>
+    </div>
+    <div class="dash-card">
+        <div class="dash-card-label">Договоры</div>
+        <div class="dash-card-value success">@Model.ContractCount</div>
+    </div>
+</div>
+
+<div style="background:var(--card);border-radius:var(--radius-lg);padding:24px;border:1px solid rgba(255,255,255,.06)">
+    <h3 style="margin-bottom:20px">Данные аккаунта</h3>
+    <div class="car-specs-grid">
+        <div class="car-spec-item">
+            <div class="car-spec-label">Имя</div>
+            <div class="car-spec-value">@Model.CurrentUser.FullName</div>
+        </div>
+        <div class="car-spec-item">
+            <div class="car-spec-label">Email</div>
+            <div class="car-spec-value">@Model.CurrentUser.Email</div>
+        </div>
+        <div class="car-spec-item">
+            <div class="car-spec-label">Телефон</div>
+            <div class="car-spec-value">@(Model.CurrentUser.PhoneNumber ?? "Не указан")</div>
+        </div>
+        <div class="car-spec-item">
+            <div class="car-spec-label">Дата регистрации</div>
+            <div class="car-spec-value">@Model.CurrentUser.RegistrationDate.ToString("dd.MM.yyyy")</div>
+        </div>
+    </div>
+</div>

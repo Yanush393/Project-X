@@ -1,0 +1,62 @@
+@page
+@model AutoMors.Pages.Manager.ContractsModel
+@{
+    ViewData["Title"] = "Договоры";
+    Layout = "/Pages/Shared/_ManagerLayout.cshtml";
+}
+
+<div class="section">
+    <div class="table-container">
+        <div class="table-header"><h2>Управление договорами</h2></div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Заказ</th>
+                        <th>Клиент</th>
+                        <th>Авто</th>
+                        <th>Дата создания</th>
+                        <th>Подпись клиента</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model.Contracts)
+                    {
+                        <tr>
+                            <td>#@c.Id</td>
+                            <td>#@c.OrderId</td>
+                            <td>@c.Order?.User?.FullName</td>
+                            <td>@c.Order?.Car?.Brand @c.Order?.Car?.Model</td>
+                            <td>@c.GeneratedDate.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                @if (c.IsSignedByClient)
+                                {
+                                    <span class="badge badge-success">Подписан @c.SignedDateClient?.ToString("dd.MM HH:mm")</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-warning">Не подписан</span>
+                                }
+                            </td>
+                            <td>
+                                @if (c.IsSignedByClient && !c.IsConfirmedByManager)
+                                {
+                                    <form method="post" asp-page-handler="Confirm" style="display:inline">
+                                        <input type="hidden" name="contractId" value="@c.Id" />
+                                        <button type="submit" class="btn btn-sm btn-success">Подтвердить</button>
+                                    </form>
+                                }
+                                @if (c.IsConfirmedByManager)
+                                {
+                                    <span class="badge badge-info">Подтверждён</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+@page
+@model AutoMors.Pages.Admin.ContractsModel
+@{
+    ViewData["Title"] = "Все договоры";
+    Layout = "/Pages/Shared/_AdminLayout.cshtml";
+}
+
+<div class="section">
+    <div class="table-container">
+        <div class="table-header"><h2>Все договоры</h2></div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Заказ</th>
+                        <th>Клиент</th>
+                        <th>Авто</th>
+                        <th>Создан</th>
+                        <th>Подпись</th>
+                        <th>Подтверждение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model.Contracts)
+                    {
+                        <tr>
+                            <td>#@c.Id</td>
+                            <td>#@c.OrderId</td>
+                            <td>@c.Order?.User?.FullName</td>
+                            <td>@c.Order?.Car?.Brand @c.Order?.Car?.Model</td>
+                            <td>@c.GeneratedDate.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                @if (c.IsSignedByClient) { <span class="badge badge-success">Да</span> }
+                                else { <span class="badge badge-warning">Нет</span> }
+                            </td>
+                            <td>
+                                @if (c.IsConfirmedByManager) { <span class="badge badge-success">Да</span> }
+                                else { <span class="badge badge-warning">Нет</span> }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

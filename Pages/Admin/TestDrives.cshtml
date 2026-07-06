@@ -1,0 +1,37 @@
+@page
+@model AutoMors.Pages.Admin.TestDrivesModel
+@{
+    ViewData["Title"] = "Все тест-драйвы";
+    Layout = "/Pages/Shared/_AdminLayout.cshtml";
+}
+
+<div class="section">
+    <div class="table-container">
+        <div class="table-header"><h2>Все тест-драйвы</h2></div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Клиент</th>
+                        <th>Авто</th>
+                        <th>Желаемая дата</th>
+                        <th>Время</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.TestDrives)
+                    {
+                        <tr>
+                            <td>@t.User?.FullName</td>
+                            <td>@t.Car?.Brand @t.Car?.Model</td>
+                            <td>@t.PreferredDate.ToString("dd.MM.yyyy")</td>
+                            <td>@t.PreferredTime</td>
+                            <td><span class="badge @(t.Status == "Подтверждено" ? "badge-success" : t.Status == "Отменено" ? "badge-danger" : "badge-warning")">@t.Status</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

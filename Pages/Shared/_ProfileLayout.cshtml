@@ -1,0 +1,19 @@
+@{
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<div class="profile-layout">
+    <aside class="profile-sidebar">
+        <ul class="profile-nav">
+            <li><a asp-page="/Profile/Index" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Profile/Index" ? "active" : "")">&#128100; Профиль</a></li>
+            <li><a asp-page="/Profile/Orders" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Profile/Orders" ? "active" : "")">&#128179; Мои заказы</a></li>
+            <li><a asp-page="/Profile/OrderHistory" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Profile/OrderHistory" ? "active" : "")">&#128196; История заказов</a></li>
+            <li><a asp-page="/Profile/TestDrives" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Profile/TestDrives" ? "active" : "")">&#128663; Тест-драйвы</a></li>
+            <li><a asp-page="/Profile/Contracts" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Profile/Contracts" ? "active" : "")">&#128196; Договоры</a></li>
+            <li><a asp-page="/Profile/Favorites" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Profile/Favorites" ? "active" : "")">&#11088; Избранное</a></li>
+        </ul>
+    </aside>
+    <div class="profile-content">
+        @RenderBody()
+    </div>
+</div>

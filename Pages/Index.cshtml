@@ -1,0 +1,47 @@
+@page
+@model AutoMors.Pages.IndexModel
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <h1>Найдите <span>идеальный</span> автомобиль</h1>
+        <p>Премиум автомобили с гарантией и сервисом. Более 200 моделей в наличии.</p>
+        <form class="hero-search" method="get" asp-page="/Catalog">
+            <input type="text" name="search" placeholder="Поиск по марке или модели..." />
+            <button type="submit">Найти</button>
+        </form>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Популярные автомобили</h2>
+    <p class="section-subtitle">Лучшие предложения нашего салона</p>
+    <div class="car-grid">
+        @foreach (var car in Model.PopularCars)
+        {
+            <div class="car-card">
+                <img class="car-card-img" src="@car.ImageUrl" alt="@car.Brand @car.Model" loading="lazy" />
+                <div class="car-card-body">
+                    <div class="car-card-brand">@car.Brand</div>
+                    <div class="car-card-title">@car.Model @car.Year</div>
+                    <div class="car-card-specs">
+                        <span class="car-card-spec">@car.Power л.с.</span>
+                        <span class="car-card-spec">@car.Transmission</span>
+                        <span class="car-card-spec">@car.DriveType</span>
+                        <span class="car-card-spec">@car.BodyType</span>
+                    </div>
+                    <div class="car-card-footer">
+                        <span class="car-card-price">@car.Price.ToString("N0") BYN</span>
+                        <a asp-page="/CarDetails" asp-route-id="@car.Id" class="car-card-btn">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div style="text-align:center;margin-top:40px">
+        <a asp-page="/Catalog" class="btn btn-outline">Смотреть весь каталог</a>
+    </div>
+</section>
